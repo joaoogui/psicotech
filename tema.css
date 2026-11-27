@@ -1,0 +1,354 @@
+/* ==========================================================================
+   PSICOTECH — TEMA (azul claro + modo escuro)
+   Este arquivo vem DEPOIS de styles.css e app.css e só muda o visual.
+   Tudo aqui vale apenas dentro de elementos com a classe "tema".
+   A tela de login NÃO tem essa classe, por isso continua como antes.
+   Para trocar uma cor, mexa nas variáveis dos blocos 1 (claro) e 2 (escuro).
+   ========================================================================== */
+
+/* ---------- 1. CORES DO MODO CLARO ---------- */
+:root{
+  --fundo:#E6F1F9;
+  --fundo-2:#D8E9F6;
+  --brilho:rgba(112,169,206,0.28);
+  --pontos:rgba(54,117,158,0.10);
+
+  --card:rgba(255,255,255,0.74);
+  --card-forte:#F7FBFE;
+  --suave:#E3F0F9;
+  --suave-2:#D3E7F5;
+
+  --campo:#EAF4FC;
+  --campo-foco:#FAFDFF;
+  --campo-borda:#A9CBE3;
+
+  --borda:#C4DCEC;
+  --texto:#172B3D;
+  --texto-2:#47607A;
+  --texto-3:#4F6C86;
+  --azul-texto:#255F86;
+  --azul-vivo:#4891C1;
+
+  --sombra:0 10px 28px rgba(37,95,134,0.11), 0 2px 6px rgba(37,95,134,0.06);
+  --sombra-alta:0 18px 40px rgba(37,95,134,0.18), 0 4px 10px rgba(37,95,134,0.08);
+  --barra:rgba(240,248,254,0.82);
+
+  --ok-fundo:#DDF3E9;   --ok-texto:#1C6B4B;
+  --aviso-fundo:#FFF1D2;--aviso-texto:#73500A;
+  --erro-fundo:#FDE7E5; --erro-texto:#A32A2A;
+
+  --chat-fundo:#DCEBF6;
+  --chat-meu:#BFDFF5;
+  --chat-outro:#FFFFFF;
+}
+
+/* ---------- 2. CORES DO MODO ESCURO (azul-marinho, sem preto puro) ---------- */
+:root[data-theme="dark"]{
+  --fundo:#102338;
+  --fundo-2:#0D1D31;
+  --brilho:rgba(72,145,193,0.22);
+  --pontos:rgba(137,189,223,0.09);
+
+  --card:rgba(30,56,86,0.70);
+  --card-forte:#19314D;
+  --suave:#203F60;
+  --suave-2:#294E74;
+
+  --campo:#142B45;
+  --campo-foco:#183553;
+  --campo-borda:#3E678F;
+
+  --borda:#2E5176;
+  --texto:#E8F2FA;
+  --texto-2:#B7CCDF;
+  --texto-3:#94AFC8;
+  --azul-texto:#94CAEE;
+  --azul-vivo:#6FB2DE;
+
+  --sombra:0 10px 28px rgba(3,12,24,0.35), 0 2px 6px rgba(3,12,24,0.25);
+  --sombra-alta:0 18px 44px rgba(3,12,24,0.50), 0 4px 10px rgba(3,12,24,0.30);
+  --barra:rgba(17,38,62,0.84);
+
+  --ok-fundo:#17433A;   --ok-texto:#9BE3C3;
+  --aviso-fundo:#453716;--aviso-texto:#FFD98A;
+  --erro-fundo:#4A242C; --erro-texto:#FFB3AD;
+
+  --chat-fundo:#0E2136;
+  --chat-meu:#285B83;
+  --chat-outro:#1E3957;
+}
+
+/* ---------- 3. FUNDO DAS PÁGINAS ---------- */
+.tema{color:var(--texto); color-scheme:light;}
+:root[data-theme="dark"] .tema{color-scheme:dark;}
+/* faz o fundo da página acompanhar o tema (menos quando o login está aberto) */
+:root:not(.na-tela-login) body{background:var(--fundo);}
+
+.full-bleed.tema{
+  min-height:100vh;
+  background-color:var(--fundo);
+  background-image:
+    radial-gradient(760px 520px at 88% 4%, var(--brilho), transparent 70%),
+    radial-gradient(680px 520px at -8% 42%, var(--brilho), transparent 70%),
+    radial-gradient(var(--pontos) 1px, transparent 1.6px),
+    linear-gradient(180deg, var(--fundo) 0%, var(--fundo-2) 100%);
+  background-size:auto, auto, 22px 22px, auto;
+}
+.app.tema{
+  background-color:var(--fundo);
+  background-image:
+    radial-gradient(720px 480px at 100% 0%, var(--brilho), transparent 70%),
+    radial-gradient(620px 460px at 20% 100%, var(--brilho), transparent 70%),
+    radial-gradient(var(--pontos) 1px, transparent 1.6px);
+  background-size:auto, auto, 22px 22px;
+  background-attachment:fixed;
+}
+
+.tema h1,.tema h2,.tema h3,.tema h4{color:var(--texto);}
+.tema .text-soft,.tema .live-muted,.tema .live-header p,.tema .live-form small,
+.tema .live-brand-note,.tema .landing__flex,.tema .landing__flex2{color:var(--texto-2);}
+.tema .text-faint,.tema .landing__footer,.tema .quiz-char-count{color:var(--texto-3);}
+.tema .eyebrow,.tema .landing__span,.tema .landing__fw-7002,.tema .live-stat,.tema .live-score,
+.tema .comofunciona__stepnum,.tema .sobre__teamphoto-label,.tema .live-card summary,
+.tema .ring-label{color:var(--azul-texto);}
+.tema .landing__fw-700{color:var(--ok-texto);}
+.tema ::placeholder{color:var(--texto-3); opacity:.85;}
+.tema ::selection{background:var(--azul-vivo); color:#fff;}
+
+/* "etiqueta" acima dos títulos */
+.tema .eyebrow{
+  display:inline-block; padding:4px 12px; border-radius:100px;
+  background:var(--suave); border:1px solid var(--borda); font-size:11.5px;
+}
+
+/* ---------- 4. BOTÕES ---------- */
+/* azul um pouco mais fechado para o texto branco ficar legível */
+.tema .btn-primary{background:linear-gradient(135deg,#3676A5 0%, #2A5F86 100%); color:#fff; border:1px solid rgba(255,255,255,0.16);}
+.tema .btn-primary:hover{filter:brightness(1.07);}
+.tema .btn-outline{color:var(--texto); border:1.5px solid var(--campo-borda); background:var(--card);}
+.tema .btn-outline:hover{border-color:var(--azul-vivo); color:var(--azul-texto); background:var(--suave); transform:translateY(-1px);}
+.tema .btn-ghost{color:var(--texto-2);}
+.tema .btn-ghost:hover{background:var(--suave); color:var(--azul-texto);}
+.tema .btn-secondary{background:var(--suave); color:var(--azul-texto);}
+.tema .btn-danger{background:var(--erro-fundo); color:var(--erro-texto);}
+.tema .btn-icon{background:var(--suave); color:var(--azul-texto); border:1px solid var(--borda);}
+.tema .btn-icon:hover{background:var(--suave-2);}
+
+.tema .landing__nav a:not(.btn){transition:color .15s;}
+.tema .landing__nav a:not(.btn):hover{color:var(--azul-texto); text-decoration:underline; text-underline-offset:6px;}
+
+/* ---------- 5. CAMPOS DE TEXTO ---------- */
+.tema .input,.tema .textarea,.tema select.input{
+  background-color:var(--campo); color:var(--texto); border:1.5px solid var(--campo-borda);
+  box-shadow:inset 0 1px 3px rgba(23,60,90,0.08);
+  transition:border-color .15s, box-shadow .15s, background-color .15s;
+}
+.tema .input:hover,.tema .textarea:hover{border-color:var(--azul-vivo);}
+.tema .input:focus,.tema .textarea:focus{
+  background-color:var(--campo-foco); border-color:var(--azul-vivo);
+  outline:none; box-shadow:0 0 0 4px rgba(72,145,193,0.28);
+}
+.tema .input:disabled{background-color:var(--suave); color:var(--texto-2); border-style:dashed; cursor:not-allowed;}
+.tema select option{background:var(--card-forte); color:var(--texto);}
+.tema input[type="checkbox"]{accent-color:#3676A5;}
+.tema input[type="file"].input{padding:9px 12px;}
+.tema input[type="file"]::file-selector-button{
+  font:inherit; font-weight:600; font-size:13px; margin-right:12px; padding:5px 12px;
+  border-radius:100px; border:1px solid var(--campo-borda); background:var(--suave-2); color:var(--azul-texto); cursor:pointer;
+}
+.tema .live-form label,.tema .field label{color:var(--texto);}
+
+/* ícones dentro dos campos */
+.tema .live-form input[name="name"],
+.tema .live-form input[name="email"],
+.tema .live-form input[name="phone"],
+.tema .live-form input[name="city"],
+.tema .live-form input[type="password"],
+.tema .live-form input[name="meeting"],
+.tema .live-form input[name="subject"],
+.tema .live-form input[name="title"],
+.tema #doctor-filter,.tema #user-filter{
+  padding-left:44px; background-repeat:no-repeat; background-position:14px center; background-size:18px 18px;
+}
+.tema .live-form input[name="name"]{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234891C1' stroke-width='1.9' stroke-linecap='round'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cpath d='M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7'/%3E%3C/svg%3E");}
+.tema .live-form input[name="email"]{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234891C1' stroke-width='1.9' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='14' rx='2'/%3E%3Cpath d='M3 7l9 6 9-6'/%3E%3C/svg%3E");}
+.tema .live-form input[name="phone"]{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234891C1' stroke-width='1.9' stroke-linejoin='round'%3E%3Cpath d='M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z'/%3E%3C/svg%3E");}
+.tema .live-form input[name="city"]{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234891C1' stroke-width='1.9' stroke-linejoin='round'%3E%3Cpath d='M12 21s-7-6-7-11.5a7 7 0 0 1 14 0C19 15 12 21 12 21z'/%3E%3Ccircle cx='12' cy='9.5' r='2.5'/%3E%3C/svg%3E");}
+.tema .live-form input[type="password"]{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234891C1' stroke-width='1.9' stroke-linecap='round'%3E%3Crect x='5' y='11' width='14' height='10' rx='2'/%3E%3Cpath d='M8 11V8a4 4 0 0 1 8 0v3'/%3E%3C/svg%3E");}
+.tema .live-form input[name="meeting"]{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234891C1' stroke-width='1.9' stroke-linejoin='round'%3E%3Crect x='3' y='6' width='13' height='12' rx='2'/%3E%3Cpath d='M16 10l5-3v10l-5-3'/%3E%3C/svg%3E");}
+.tema .live-form input[name="subject"],.tema .live-form input[name="title"]{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234891C1' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 20h4L19 9l-4-4L4 16v4zM13 7l4 4'/%3E%3C/svg%3E");}
+.tema #doctor-filter,.tema #user-filter{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234891C1' stroke-width='1.9' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M21 21l-4.3-4.3'/%3E%3C/svg%3E");}
+
+/* ---------- 6. CAIXAS (CARDS) COM TRANSPARÊNCIA ---------- */
+.tema .card,.tema .live-card,.tema .stat-card,.tema .comofunciona__step{
+  background:var(--card); border:1px solid var(--borda); box-shadow:var(--sombra);
+  -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px);
+}
+/* filete azul no topo das caixas */
+.tema .card,.tema .live-card,.tema .comofunciona__step{position:relative;}
+.tema .card::before,.tema .live-card::before,.tema .comofunciona__step::before{
+  content:""; position:absolute; top:-1px; left:28px; right:28px; height:3px; border-radius:0 0 6px 6px;
+  background:linear-gradient(90deg, transparent, var(--azul-vivo), transparent);
+}
+.tema .card-glass{background:var(--card); border:1px solid var(--borda); box-shadow:var(--sombra-alta);}
+.tema .card-hover:hover,.tema .comofunciona__step:hover{box-shadow:var(--sombra-alta); border-color:var(--azul-vivo);}
+
+/* caixa dentro de caixa: sem sombra pesada e com fundo um pouco diferente */
+.tema .live-card .live-empty{background:var(--suave);}
+.tema .live-card .live-form .input,.tema .card .input{backdrop-filter:none;}
+
+.tema .live-card h2{display:flex; align-items:center; gap:10px; font-size:20px;}
+.tema .live-card h2::before{
+  content:""; width:5px; height:20px; border-radius:6px; flex-shrink:0;
+  background:linear-gradient(180deg,#70A9CE,#2A5F86);
+}
+
+/* números do painel */
+.tema .live-grid > .live-card:has(.live-stat){
+  overflow:hidden;
+  background:linear-gradient(145deg, var(--card) 40%, var(--suave-2) 130%);
+}
+.tema .live-grid > .live-card:has(.live-stat)::after{
+  content:""; position:absolute; width:96px; height:96px; right:-28px; bottom:-34px; border-radius:50%;
+  border:16px solid var(--brilho);
+}
+
+/* ícones redondos da página inicial */
+.tema .landing__div6,.tema .comofunciona__icon,.tema .quizintro__icon,.tema .live-avatar,.tema .avatar{
+  background:linear-gradient(135deg, var(--suave-2), var(--suave)); color:var(--azul-texto); border:1px solid var(--borda);
+}
+
+.tema .live-empty{background:var(--card); border:1.5px dashed var(--campo-borda);}
+.tema .live-row,.tema .live-table td,.tema .live-table th,.tema td,.tema th{border-color:var(--borda);}
+.tema .live-table th,.tema th{background:var(--suave); color:var(--texto-2);}
+.tema .live-table tbody tr:hover{background:var(--suave);}
+
+.tema .live-tag,.tema .badge-primary{background:var(--suave); color:var(--azul-texto); border:1px solid var(--borda);}
+.tema .badge-success{background:var(--ok-fundo); color:var(--ok-texto);}
+.tema .live-checks label{background:var(--campo); border:1px solid var(--campo-borda); cursor:pointer;}
+.tema .live-checks label:has(input:checked){background:var(--suave-2); border-color:var(--azul-vivo); color:var(--azul-texto); font-weight:600;}
+.tema .live-notice{background:var(--suave); border:1px solid var(--borda); border-left:4px solid var(--azul-vivo); color:var(--texto);}
+.tema .live-warning{background:var(--aviso-fundo); border-left-color:#E3A340; color:var(--aviso-texto);}
+.tema .live-error{background:var(--erro-fundo); color:var(--erro-texto);}
+.tema .live-success{background:var(--ok-fundo); color:var(--ok-texto);}
+.tema .divider{background:var(--borda);}
+.tema .pbar{background:var(--suave-2);}
+.tema .live-chart{border-bottom:2px solid var(--borda); height:170px;}
+.tema .live-chart-bar{background:linear-gradient(180deg,#7DB8DE,#36759E);}
+
+/* ---------- 7. PÁGINAS PÚBLICAS ---------- */
+.tema .landing__nav{border-bottom:1px solid var(--borda);}
+.tema .landing__section2{box-shadow:var(--sombra-alta); position:relative; overflow:hidden; background:linear-gradient(135deg,#3676A5 0%, #24537A 100%);}
+.tema .landing__section2 .landing__h22{color:#fff;}
+.tema .landing__section2::after{
+  content:""; position:absolute; width:260px; height:260px; border-radius:50%; right:-70px; top:-120px;
+  background:rgba(255,255,255,0.09); pointer-events:none;
+}
+.tema .landing__section2 > *{position:relative; z-index:1;}
+.tema .landing__btn{background:#fff; color:#255F86;}
+.tema .landing__footer{border-top:1px solid var(--borda);}
+.tema .landing__mobile-drawer{background:var(--card-forte); border-bottom-color:var(--borda); box-shadow:var(--sombra);}
+.tema .landing__mobile-drawer-links{color:var(--texto);}
+.tema .landing__mobile-drawer-links a{border-bottom-color:var(--borda);}
+.tema .landing__mobile-btn{background:var(--suave); color:var(--azul-texto);}
+.tema .sobre__teamphoto{background:var(--card); border-color:var(--campo-borda);}
+.tema .sobre__teamphoto-icon{background:var(--card-forte);}
+.tema .live-legal{
+  background:var(--card); border:1px solid var(--borda); border-radius:24px; box-shadow:var(--sombra);
+}
+.tema .live-legal p{margin-top:14px; color:var(--texto-2);}
+@media(max-width:900px){ .tema .live-legal{margin:16px; padding:22px;} }
+
+/* evita a faixa sem fundo no topo de Privacidade e Termos */
+.full-bleed.tema.active{display:flow-root;}
+/* seta do botão "Voltar" apontando para a esquerda também nestas telas */
+#ic-pp-back svg,#ic-sb-back svg{transform:scaleX(-1);}
+
+/* ---------- 8. CABEÇALHO E MENU LATERAL ---------- */
+.tema .topbar{background:var(--barra); border-bottom:1px solid var(--borda); box-shadow:0 4px 18px rgba(23,60,90,0.08);}
+.tema .role-switch{background:var(--suave); color:var(--azul-texto); border:1px solid var(--borda); padding:7px 16px;}
+.tema .sidebar{background:var(--barra); border-right:1px solid var(--borda);}
+.tema .side-label{color:var(--texto-3);}
+.tema .side-link{color:var(--texto-2); transition:background .15s, color .15s, transform .15s;}
+.tema .side-link:hover{background:var(--suave); color:var(--azul-texto); transform:translateX(3px);}
+.tema .side-link.active{background:linear-gradient(135deg,#3676A5 0%, #2A5F86 100%); color:#fff;}
+.tema .mobile-menu-btn{background:var(--suave); color:var(--azul-texto);}
+@media(max-width:980px){
+  .tema .sidebar{background:var(--card-forte) !important;}
+}
+
+/* ---------- 9. QUESTIONÁRIO ---------- */
+.tema .quiz-option{background:var(--campo); border-color:var(--campo-borda); color:var(--texto);}
+.tema .quiz-option:hover{background:var(--suave); border-color:var(--azul-vivo);}
+.tema .quiz-option.selected{background:var(--suave-2); border-color:var(--azul-vivo); color:var(--azul-texto); box-shadow:0 0 0 3px rgba(72,145,193,0.25);}
+.tema .quiz-error{color:var(--erro-texto);}
+.tema .p-questionario__div > .pbar{margin-bottom:24px;}
+.tema #quiz-help{margin:6px 0 18px;}
+
+/* ---------- 10. CHAT (agora na paleta azul do site) ---------- */
+.tema .wa-chat-window{background:var(--card-forte); border-color:var(--borda) !important; box-shadow:var(--sombra);}
+.tema .wa-sidebar{background:var(--card-forte); border-color:var(--borda);}
+.tema .wa-sidebar-header,.tema .wa-chat-header,.tema .wa-input-bar{background:var(--suave); border-color:var(--borda);}
+.tema .wa-search-bar{background:var(--card-forte); border-color:var(--borda);}
+.tema .wa-search-box,.tema .wa-input-wrapper{background:var(--campo); border:1.5px solid var(--campo-borda);}
+.tema .wa-search-box:focus-within,.tema .wa-input-wrapper:focus-within{border-color:var(--azul-vivo); box-shadow:0 0 0 3px rgba(72,145,193,0.25);}
+.tema .wa-search-input,.tema .wa-textarea,.tema .wa-app-name,.tema .wa-contact-name,
+.tema .wa-chat-name,.tema .wa-empty-state h2{color:var(--texto);}
+.tema .wa-chat-count,.tema .wa-contact-time,.tema .wa-contact-bottom,.tema .wa-chat-status,
+.tema .wa-status-sub,.tema .wa-time,.tema .wa-empty-state p,.tema .wa-empty-lock{color:var(--texto-2);}
+.tema .wa-role-tag{background:var(--suave-2); color:var(--azul-texto);}
+.tema .wa-avatar{background:linear-gradient(135deg,#4891C1 0%, #2A5F86 100%);}
+.tema .wa-online-dot{background:#35C08A; border-color:var(--card-forte);}
+.tema .wa-status-text{color:var(--azul-texto);}
+.tema .wa-contact-item{border-bottom-color:var(--borda);}
+.tema .wa-contact-item:hover{background:var(--suave);}
+.tema .wa-contact-item.active{background:var(--suave-2); border-left-color:var(--azul-vivo);}
+.tema .wa-main,.tema .wa-messages-viewport{background-color:var(--chat-fundo);}
+.tema .wa-messages-viewport{background-image:radial-gradient(var(--pontos) 1.5px, transparent 2px); background-size:20px 20px;}
+.tema .wa-bubble.mine{background:var(--chat-meu); color:var(--texto);}
+.tema .wa-bubble.theirs{background:var(--chat-outro); color:var(--texto);}
+.tema .wa-date-pill{background:var(--card-forte); color:var(--texto-2);}
+.tema .wa-encryption-card{background:var(--card-forte); color:var(--texto-2); border:1px solid var(--borda);}
+.tema .wa-encryption-card svg{fill:var(--azul-vivo);}
+.tema .wa-tool-btn svg,.tema .wa-header-action-btn svg,.tema .wa-back-btn svg,.tema .wa-search-box svg{stroke:var(--azul-texto);}
+.tema .wa-tool-btn:hover,.tema .wa-header-action-btn:hover,.tema .wa-back-btn:hover,.tema .wa-emoji-btn:hover{background:var(--suave-2);}
+.tema .wa-quick-emojis{background:var(--card-forte); border-color:var(--borda);}
+.tema .wa-send-btn{background:linear-gradient(135deg,#3676A5,#2A5F86); box-shadow:0 3px 10px rgba(42,95,134,0.4);}
+.tema .wa-send-btn:hover{filter:brightness(1.1);}
+.tema .wa-empty-state{background:var(--chat-fundo); border-bottom-color:var(--azul-vivo);}
+.tema .wa-empty-icon{background:var(--suave-2);}
+.tema .wa-empty-icon svg{stroke:var(--azul-texto);}
+
+/* ---------- 11. AJUSTES SÓ DO ESCURO ---------- */
+/* clareia a logo para ela aparecer bem no fundo azul-marinho */
+:root[data-theme="dark"] .tema .official-logo{filter:brightness(1.35);}
+:root[data-theme="dark"] ::-webkit-scrollbar-thumb{background:#34587C;}
+:root[data-theme="dark"].na-tela-login ::-webkit-scrollbar-thumb{background:#CBD8E3;}
+
+/* ---------- 12. BOTÃO DE MODO CLARO / ESCURO ---------- */
+.tema .botao-tema{
+  width:40px; height:40px; min-width:40px; border-radius:50%; padding:0;
+  display:inline-flex; align-items:center; justify-content:center; flex-shrink:0;
+  background:var(--suave); color:var(--azul-texto); border:1px solid var(--campo-borda); cursor:pointer;
+  transition:background .15s, transform .15s;
+}
+.tema .botao-tema:hover{background:var(--suave-2); transform:rotate(14deg);}
+.tema .botao-tema:focus-visible{outline:3px solid #89bedf; outline-offset:3px;}
+.botao-tema .icone-sol{display:none;}
+:root[data-theme="dark"] .botao-tema .icone-sol{display:block;}
+:root[data-theme="dark"] .botao-tema .icone-lua{display:none;}
+/* páginas de Privacidade e Termos não têm menu: botão fixo no canto */
+.tema > .botao-tema{position:fixed; top:16px; right:16px; z-index:50;}
+
+@media(max-width:480px){
+  .tema .landing__nav{gap:8px; flex-wrap:wrap;}
+  .tema .landing__nav > .flex:last-child{margin-left:auto;}
+  .tema .landing__nav .official-logo{width:135px; height:38px; background-size:165px 113px; background-position:-30px -30px;}
+  .tema .landing__nav .flex.gap-12{gap:6px;}
+  .tema .landing__nav .btn{padding:8px 12px; font-size:13px;}
+  .tema .botao-tema{width:36px; height:36px; min-width:36px;}
+}
+
+@media(prefers-reduced-motion:reduce){
+  .tema .botao-tema:hover,.tema .side-link:hover{transform:none;}
+}

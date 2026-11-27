@@ -141,7 +141,7 @@ async function api(req,res,url){
  if(path==='/api/export'&&method==='GET'){const own=publicUser(u);const messages=all('SELECT * FROM messages WHERE sender=?',u.id).map(m=>({...m,body:unseal(m.body)}));const moods=u.role==='paciente'?all('SELECT * FROM moods WHERE patient=?',u.id).map(m=>({...m,note:unseal(m.note)})):[];return json(res,200,{user:own,messages,moods},{'Content-Disposition':'attachment; filename="meus-dados-psicotech.json"'});}
  fail(404,'Recurso não encontrado.');
 }
-const assets={'/':'index.html','/index.html':'index.html','/styles.css':'styles.css','/app.css':'app.css','/script.js':'script.js','/app.js':'app.js','/logo.png':'logo.png','/logo2.png':'logo2.png','/logo-small.png':'logo-small.png'};
+const assets={'/':'index.html','/index.html':'index.html','/styles.css':'styles.css','/app.css':'app.css','/script.js':'script.js','/app.js':'app.js','/tema.css':'tema.css','/tema.js':'tema.js','/logo.png':'logo.png','/logo2.png':'logo2.png','/logo-small.png':'logo-small.png'};
 export const server=http.createServer(async(req,res)=>{
  res.setHeader('X-Content-Type-Options','nosniff');res.setHeader('Referrer-Policy','no-referrer');res.setHeader('X-Frame-Options','DENY');res.setHeader('Permissions-Policy','camera=(self), microphone=(self)');
  res.setHeader('Content-Security-Policy',"default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'");

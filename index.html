@@ -13,6 +13,9 @@
 <!-- essa parte carrega o arquivo de estilos (todo o visual do site está no styles.css) -->
 <link href="styles.css" rel="stylesheet"/>
 <link href="app.css" rel="stylesheet"/>
+<!-- essa parte carrega o tema azul e o botão de modo escuro (não afeta a tela de login) -->
+<link href="tema.css" rel="stylesheet"/>
+<script src="tema.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
@@ -21,7 +24,7 @@
 <!-- ============================================================ -->
 <div id="fullbleed-wrap">
 <!-- ---- essa parte é a página inicial (Landing Page) que todo mundo vê antes de entrar ---- -->
-<section class="screen full-bleed active landing__screen" data-screen="landing" id="scr-landing">
+<section class="screen full-bleed tema active landing__screen" data-screen="landing" id="scr-landing">
 <div class="landing__div">
 <nav class="landing__nav">
 <div class="logo"><span class="official-logo" aria-label="PsicoTech"></span></div>
@@ -121,7 +124,7 @@
 </div>
 </section>
 <!-- ---- essa parte é a nova experiência "Como funciona" (aberta ao clicar no menu ou no botão da Landing Page) ---- -->
-<section class="screen full-bleed comofunciona__screen" data-screen="como-funciona" id="scr-como-funciona">
+<section class="screen full-bleed tema comofunciona__screen" data-screen="como-funciona" id="scr-como-funciona">
 <div class="landing__div">
 <nav class="landing__nav">
 <div class="logo" onclick="showScreen('landing')" style="cursor:pointer;"><span class="official-logo" aria-label="PsicoTech"></span></div>
@@ -176,7 +179,7 @@
 </div>
 </section>
 <!-- ---- essa parte é a tela "Para psicólogos", explicando os benefícios de atender pela plataforma ---- -->
-<section class="screen full-bleed comofunciona__screen" data-screen="para-psicologos" id="scr-para-psicologos">
+<section class="screen full-bleed tema comofunciona__screen" data-screen="para-psicologos" id="scr-para-psicologos">
 <div class="landing__div">
 <nav class="landing__nav">
 <div class="logo" onclick="showScreen('landing')" style="cursor:pointer;"><span class="official-logo" aria-label="PsicoTech"></span></div>
@@ -230,7 +233,7 @@
 </div>
 </section>
 <!-- ---- essa parte é a tela "Sobre", com a missão da PsicoTech e um espaço para a foto da equipe ---- -->
-<section class="screen full-bleed comofunciona__screen" data-screen="sobre" id="scr-sobre">
+<section class="screen full-bleed tema comofunciona__screen" data-screen="sobre" id="scr-sobre">
 <div class="landing__div">
 <nav class="landing__nav">
 <div class="logo" onclick="showScreen('landing')" style="cursor:pointer;"><span class="official-logo" aria-label="PsicoTech"></span></div>
@@ -362,11 +365,11 @@
 </div>
 </div>
 </section>
-<section class="screen full-bleed" id="scr-privacy"><div class="live-legal"><h1>Privacidade e seus dados</h1><p>A PsicoTech guarda dados de cadastro, preferências, agendamentos e as informações que você optar por registrar.</p><p>O questionário é utilizado para calcular afinidade com os perfis profissionais. O histórico de humor é privado do paciente. As mensagens são acessíveis aos participantes do match, e as anotações clínicas ficam disponíveis ao profissional responsável.</p><p>A administração tem acesso a cadastros, documentos profissionais e chamados de suporte. Não envie informações clínicas em chamados administrativos.</p><p>Mensagens, questionários, perfis, documentos e anotações são criptografados no armazenamento. Sua sessão utiliza um cookie necessário ao login. As fontes desta página são carregadas do Google Fonts.</p><p>Você pode exportar os dados pessoais disponíveis na área Meu perfil ou solicitar correção e exclusão pelo suporte. A solicitação é analisada pela administração considerando as obrigações aplicáveis aos registros profissionais.</p><p>Pagamentos e chamadas, quando configurados, utilizam os provedores indicados na interface, que possuem seus próprios termos.</p><p>Esta instalação está em preparação operacional. Antes de abrir o cadastro ao público, o responsável pela plataforma precisa identificar a organização operadora, publicar um canal de contato externo e definir prazos de retenção e políticas aplicáveis.</p><button class="btn btn-primary mt-24" onclick="showScreen('login')">Voltar</button></div></section><section class="screen full-bleed" id="scr-terms"><div class="live-legal"><h1>Condições de uso</h1><p>Use informações verdadeiras no cadastro. Contas de profissionais só aparecem na busca após revisão administrativa dos documentos e preenchimento do perfil.</p><p>A compatibilidade indica afinidade entre respostas e dados declarados. Ela não é diagnóstico, indicação clínica automática ou promessa de resultado terapêutico.</p><p>Um match depende da aceitação do psicólogo. Valores e horários são definidos pelo profissional. O prazo de cancelamento é indicado na agenda; situações fora do prazo e pagamentos já realizados devem ser tratados pelo suporte.</p><p>As chamadas acontecem na sala indicada pelo profissional. Cobranças online só ficam disponíveis quando a administração configurar o provedor. Não informe cartão ou credenciais bancárias no chat.</p><p>O chat e o suporte não são canais de emergência. Procure um serviço de emergência local quando precisar de atendimento imediato.</p><p>Estas condições operacionais devem ser complementadas pelo responsável antes do lançamento ao público.</p><button class="btn btn-primary mt-24" onclick="showScreen('login')">Voltar</button></div></section></div><!-- /fullbleed-wrap -->
+<section class="screen full-bleed tema" id="scr-privacy"><div class="live-legal"><h1>Privacidade e seus dados</h1><p>A PsicoTech guarda dados de cadastro, preferências, agendamentos e as informações que você optar por registrar.</p><p>O questionário é utilizado para calcular afinidade com os perfis profissionais. O histórico de humor é privado do paciente. As mensagens são acessíveis aos participantes do match, e as anotações clínicas ficam disponíveis ao profissional responsável.</p><p>A administração tem acesso a cadastros, documentos profissionais e chamados de suporte. Não envie informações clínicas em chamados administrativos.</p><p>Mensagens, questionários, perfis, documentos e anotações são criptografados no armazenamento. Sua sessão utiliza um cookie necessário ao login. As fontes desta página são carregadas do Google Fonts.</p><p>Você pode exportar os dados pessoais disponíveis na área Meu perfil ou solicitar correção e exclusão pelo suporte. A solicitação é analisada pela administração considerando as obrigações aplicáveis aos registros profissionais.</p><p>Pagamentos e chamadas, quando configurados, utilizam os provedores indicados na interface, que possuem seus próprios termos.</p><p>Esta instalação está em preparação operacional. Antes de abrir o cadastro ao público, o responsável pela plataforma precisa identificar a organização operadora, publicar um canal de contato externo e definir prazos de retenção e políticas aplicáveis.</p><button class="btn btn-primary mt-24" onclick="showScreen('login')">Voltar</button></div></section><section class="screen full-bleed tema" id="scr-terms"><div class="live-legal"><h1>Condições de uso</h1><p>Use informações verdadeiras no cadastro. Contas de profissionais só aparecem na busca após revisão administrativa dos documentos e preenchimento do perfil.</p><p>A compatibilidade indica afinidade entre respostas e dados declarados. Ela não é diagnóstico, indicação clínica automática ou promessa de resultado terapêutico.</p><p>Um match depende da aceitação do psicólogo. Valores e horários são definidos pelo profissional. O prazo de cancelamento é indicado na agenda; situações fora do prazo e pagamentos já realizados devem ser tratados pelo suporte.</p><p>As chamadas acontecem na sala indicada pelo profissional. Cobranças online só ficam disponíveis quando a administração configurar o provedor. Não informe cartão ou credenciais bancárias no chat.</p><p>O chat e o suporte não são canais de emergência. Procure um serviço de emergência local quando precisar de atendimento imediato.</p><p>Estas condições operacionais devem ser complementadas pelo responsável antes do lançamento ao público.</p><button class="btn btn-primary mt-24" onclick="showScreen('login')">Voltar</button></div></section></div><!-- /fullbleed-wrap -->
 <!-- ============================================================ -->
 <!-- essa parte é a ESTRUTURA DO APP: cabeçalho (topbar) + menu lateral (sidebar) + conteúdo -->
 <!-- ============================================================ -->
-<div class="app app-shell__app" id="app-shell">
+<div class="app app-shell__app tema" id="app-shell">
 <header class="topbar">
 <div class="flex items-center gap-16">
 <button class="mobile-menu-btn btn-icon" id="ic-menu-btn" onclick="toggleSidebar()"></button>
